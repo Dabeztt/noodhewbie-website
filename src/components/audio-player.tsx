@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Howl } from "howler";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { useAudioStore } from "@/lib/audio-store";
 import { Slider } from "@/components/ui/slider";
@@ -26,6 +26,15 @@ export function AudioPlayer() {
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
   const [visualizerData, setVisualizerData] = useState<number[]>(new Array(32).fill(5));
+
+  // Update progress function - defined first
+  const updateProgress = useCallback(() => {
+    if (howlRef.current && howlRef.current.playing()) {
+      const seek = howlRef.current.seek() || 0;
+      setProgress((seek / (howlRef.current.duration() || 1)) * 100);
+      animationRef.current = requestAnimationFrame(updateProgress);
+    }
+  }, [setProgress]);
 
   // Simulate visualizer data when playing
   useEffect(() => {
@@ -69,6 +78,7 @@ export function AudioPlayer() {
 
     if (isPlaying) {
       howlRef.current.play();
+      updateProgress();
     }
 
     return () => {
@@ -77,6 +87,7 @@ export function AudioPlayer() {
       }
       cancelAnimationFrame(animationRef.current);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTrack]);
 
   // Handle play state
@@ -90,7 +101,7 @@ export function AudioPlayer() {
       howlRef.current.pause();
       cancelAnimationFrame(animationRef.current);
     }
-  }, [isPlaying]);
+  }, [isPlaying, updateProgress]);
 
   // Handle volume
   useEffect(() => {
@@ -98,14 +109,6 @@ export function AudioPlayer() {
       howlRef.current.volume(isMuted ? 0 : volume);
     }
   }, [volume, isMuted]);
-
-  const updateProgress = useCallback(() => {
-    if (howlRef.current && isPlaying) {
-      const seek = howlRef.current.seek() || 0;
-      setProgress((seek / (howlRef.current.duration() || 1)) * 100);
-      animationRef.current = requestAnimationFrame(updateProgress);
-    }
-  }, [isPlaying, setProgress]);
 
   const handleSeek = (value: number[]) => {
     if (howlRef.current) {
@@ -148,7 +151,7 @@ export function AudioPlayer() {
           {/* Track Info */}
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">{currentTrack.title}</p>
-            <p className="text-xs text-muted-foreground">NOOBHEWBIE</p>
+            <p className="text-xs text-muted-foreground">NOODHEWBIE</p>
           </div>
 
           {/* Controls */}

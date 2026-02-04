@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Play } from "lucide-react";
 import { Particles } from "./particles";
 import { SocialLinks } from "./social-links";
 
@@ -25,20 +25,19 @@ export function Hero({ onEnter }: HeroProps) {
   };
 
   const letterVariants = {
-    hidden: { opacity: 0, y: 50, rotateX: -90 },
+    hidden: { opacity: 0, y: 50 },
     visible: {
       opacity: 1,
       y: 0,
-      rotateX: 0,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         damping: 12,
         stiffness: 100,
       },
     },
   };
 
-  const title = "NOOBHEWBIE";
+  const title = "NOODHEWBIE";
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden">
@@ -65,7 +64,7 @@ export function Hero({ onEnter }: HeroProps) {
           variants={titleVariants}
           initial="hidden"
           animate="visible"
-          className="text-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-4 glitch"
+          className="text-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-8 glitch"
           data-text={title}
         >
           {title.split("").map((char, i) => (
@@ -84,12 +83,12 @@ export function Hero({ onEnter }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 }}
-          className="text-muted-foreground text-lg sm:text-xl tracking-[0.5em] uppercase mb-12"
+          className="text-muted-foreground text-lg sm:text-xl tracking-[0.5em] uppercase mb-16"
         >
           Underground Rap
         </motion.p>
 
-        {/* Enter button */}
+        {/* Enter button - Premium design */}
         <motion.button
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -97,16 +96,45 @@ export function Hero({ onEnter }: HeroProps) {
           onClick={onEnter}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
-          className="btn-enter relative px-12 py-4 border border-accent text-accent font-medium tracking-widest uppercase transition-all duration-300 group"
+          className="group relative px-10 py-5 overflow-hidden"
         >
-          <span className="relative z-10">Nghe Nhạc</span>
+          {/* Glow effect */}
+          <motion.div
+            className="absolute inset-0 bg-accent/20 blur-xl rounded-full"
+            animate={{
+              scale: isHovering ? 1.5 : 1,
+              opacity: isHovering ? 0.8 : 0.4,
+            }}
+            transition={{ duration: 0.3 }}
+          />
+          
+          {/* Border gradient */}
+          <div className="absolute inset-0 rounded-full p-[2px] bg-gradient-to-r from-accent via-red-400 to-accent">
+            <div className="w-full h-full rounded-full bg-background" />
+          </div>
+          
+          {/* Button content */}
+          <div className="relative z-10 flex items-center gap-3">
+            <motion.div
+              animate={{ scale: isHovering ? 1.2 : 1 }}
+              transition={{ duration: 0.2 }}
+              className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
+            >
+              <Play className="h-5 w-5 text-white ml-0.5" />
+            </motion.div>
+            <span className="text-lg font-bold tracking-wider uppercase text-foreground">
+              Nghe Nhạc
+            </span>
+          </div>
+
+          {/* Hover fill effect */}
           <AnimatePresence>
             {isHovering && (
-              <motion.span
+              <motion.div
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0, opacity: 0 }}
-                className="absolute inset-0 bg-accent/10"
+                className="absolute inset-0 rounded-full bg-accent/10"
               />
             )}
           </AnimatePresence>

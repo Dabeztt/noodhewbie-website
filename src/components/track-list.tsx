@@ -18,7 +18,7 @@ export function TrackList({ onTrackSelect }: TrackListProps) {
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       {tracks.map((track, index) => (
         <motion.button
           key={track.id}
@@ -44,7 +44,7 @@ export function TrackList({ onTrackSelect }: TrackListProps) {
 
           <div className="flex-1 min-w-0">
             <p className="font-medium truncate">{track.title}</p>
-            <p className="text-sm text-muted-foreground">NOOBHEWBIE</p>
+            <p className="text-sm text-muted-foreground">NOODHEWBIE</p>
           </div>
 
           <span className="text-sm text-muted-foreground">{track.duration}</span>

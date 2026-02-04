@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -10,15 +9,15 @@ import { Hero } from "@/components/hero";
 import { TrackList } from "@/components/track-list";
 import { AudioPlayer } from "@/components/audio-player";
 import { SocialLinks } from "@/components/social-links";
+import { Gallery } from "@/components/gallery";
 import { useAudioStore } from "@/lib/audio-store";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
-  const [hasEntered, setHasEntered] = useState(false);
   const { currentTrack } = useAudioStore();
   const mainRef = useRef<HTMLDivElement>(null);
-  const musicSectionRef = useRef<HTMLElement>(null);
+  const musicSectionRef = useRef<HTMLDivElement>(null);
 
   // Initialize Lenis smooth scroll
   useEffect(() => {
@@ -43,13 +42,14 @@ export default function Home() {
 
   // GSAP animations
   useEffect(() => {
-    if (!hasEntered || !musicSectionRef.current) return;
+    if (!musicSectionRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".section-title", {
         opacity: 0,
         y: 50,
         duration: 1,
+        stagger: 0.2,
         scrollTrigger: {
           trigger: ".section-title",
           start: "top 80%",
@@ -58,69 +58,75 @@ export default function Home() {
     }, musicSectionRef);
 
     return () => ctx.revert();
-  }, [hasEntered]);
+  }, []);
 
   const handleEnter = () => {
-    setHasEntered(true);
-    setTimeout(() => {
-      musicSectionRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    musicSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div ref={mainRef} className="relative">
+    <div ref={mainRef} className="relative min-h-screen flex flex-col">
       {/* Hero Section */}
       <Hero onEnter={handleEnter} />
 
-      {/* Music Section */}
-      <motion.section
-        ref={musicSectionRef}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: hasEntered ? 1 : 0 }}
-        transition={{ duration: 0.5 }}
-        className={`min-h-screen py-20 px-4 sm:px-8 ${!hasEntered ? 'pointer-events-none' : ''}`}
-        id="music"
-      >
-        <div className="max-w-3xl mx-auto">
-          {/* Section Title */}
-          <div className="section-title mb-12 text-center">
-            <h2 className="text-display text-3xl sm:text-4xl mb-4">
-              D E M O S
-            </h2>
-            <div className="w-24 h-px bg-accent mx-auto" />
+      {/* Main Content - Always visible */}
+      <div ref={musicSectionRef} className="flex-1 w-full">
+        {/* Demos Section */}
+        <section className="py-32 w-full flex justify-center" id="music">
+          <div className="w-full max-w-7xl px-4">
+            {/* Section Title */}
+            <div className="section-title mb-12 text-center">
+              <h2 className="text-display text-3xl sm:text-4xl md:text-5xl mb-4">
+                D E M O S
+              </h2>
+              <div className="w-24 h-px bg-accent mx-auto" />
+            </div>
+
+            {/* Track List */}
+            <TrackList />
           </div>
+        </section>
 
-          {/* Track List */}
-          <TrackList />
+        {/* Gallery Section */}
+        <section className="py-32 w-full flex justify-center bg-muted/30" id="gallery">
+          <div className="w-full max-w-7xl px-4">
+            {/* Section Title */}
+            <div className="section-title mb-12 text-center">
+              <h2 className="text-display text-3xl sm:text-4xl md:text-5xl mb-4">
+                M O M E N T S
+              </h2>
+              <div className="w-24 h-px bg-accent mx-auto" />
+            </div>
 
-          {/* Divider */}
-          <div className="my-20 flex items-center gap-4">
-            <div className="flex-1 h-px bg-border" />
-            <span className="text-muted-foreground text-sm tracking-widest">
-              CONNECT
-            </span>
-            <div className="flex-1 h-px bg-border" />
+            {/* Gallery */}
+            <Gallery />
           </div>
+        </section>
+      </div>
 
+      {/* Footer with Social Links */}
+      <footer className="py-12 px-4 border-t border-border mt-auto">
+        <div className="text-center">
           {/* Social Links */}
-          <div className="flex justify-center">
+          <div className="mb-8">
+            <p className="text-muted-foreground text-sm tracking-widest mb-6">
+              CONNECT
+            </p>
             <SocialLinks />
           </div>
-
-          {/* Footer */}
-          <footer className="mt-20 text-center">
-            <p className="text-muted-foreground text-sm">
-              © 2026 NOOBHEWBIE. Underground since day one.
-            </p>
-          </footer>
+          
+          {/* Copyright */}
+          <p className="text-muted-foreground text-sm">
+            © 2026 NOODHEWBIE. Underground since day one.
+          </p>
         </div>
-      </motion.section>
+      </footer>
+
+      {/* Spacer for audio player */}
+      <div className={currentTrack ? "h-24" : "h-0"} />
 
       {/* Audio Player (fixed bottom) */}
       {currentTrack && <AudioPlayer />}
-
-      {/* Padding for audio player */}
-      {currentTrack && <div className="h-24" />}
     </div>
   );
 }
