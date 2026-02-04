@@ -11,43 +11,43 @@ interface GalleryImage {
   caption?: string;
 }
 
-// Placeholder images - replace with actual team photos
+// Your gallery images
 const galleryImages: GalleryImage[] = [
   {
     id: "1",
-    src: "/gallery/moment1.jpg",
-    alt: "Studio session",
-    caption: "Late night studio vibes 🎙️",
+    src: "/gallery/img1.webp",
+    alt: "Moment 1",
+    caption: "Studio vibes 🎙️",
   },
   {
     id: "2",
-    src: "/gallery/moment2.jpg",
-    alt: "Recording",
-    caption: "Recording new heat 🔥",
+    src: "/gallery/img2.webp",
+    alt: "Moment 2",
+    caption: "Making beats 🔥",
   },
   {
     id: "3",
-    src: "/gallery/moment3.jpg",
-    alt: "Team",
-    caption: "The crew 👊",
+    src: "/gallery/img3.webp",
+    alt: "Moment 3",
+    caption: "The journey 👊",
   },
   {
     id: "4",
-    src: "/gallery/moment4.jpg",
-    alt: "Performance",
-    caption: "Live performance 🎤",
+    src: "/gallery/img4.webp",
+    alt: "Moment 4",
+    caption: "Recording session 🎤",
   },
   {
     id: "5",
-    src: "/gallery/moment5.jpg",
-    alt: "Behind the scenes",
+    src: "/gallery/img5.webp",
+    alt: "Moment 5",
     caption: "Behind the scenes 📸",
   },
   {
     id: "6",
-    src: "/gallery/moment6.jpg",
-    alt: "Chill",
-    caption: "Underground vibes 🌙",
+    src: "/gallery/img6.webp",
+    alt: "Moment 6",
+    caption: "Just making music 🌙",
   },
 ];
 
@@ -78,7 +78,7 @@ export function Gallery() {
       <div className="relative">
         {/* Main Carousel - Simpler single image display */}
         <div 
-          className="relative overflow-hidden rounded-xl cursor-pointer"
+          className="relative overflow-hidden rounded-xl cursor-pointer border border-border"
           onClick={() => setSelectedImage(currentImage)}
         >
           <motion.div
@@ -87,20 +87,14 @@ export function Gallery() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.3 }}
-            className="aspect-[16/9] relative bg-gradient-to-br from-muted to-muted/50 rounded-xl overflow-hidden group"
+            className="aspect-[16/9] relative bg-black rounded-xl overflow-hidden group"
           >
-            {/* Placeholder content - replace with actual image */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <span className="text-8xl mb-4 block">📸</span>
-                <p className="text-xl font-medium text-foreground">
-                  {currentImage.caption}
-                </p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Click để xem lớn
-                </p>
-              </div>
-            </div>
+            {/* Actual image */}
+            <img 
+              src={currentImage.src}
+              alt={currentImage.alt}
+              className="absolute inset-0 w-full h-full object-contain"
+            />
 
             {/* Grid pattern overlay */}
             <div className="absolute inset-0 opacity-10">
@@ -125,14 +119,14 @@ export function Gallery() {
         {/* Navigation Arrows */}
         <button
           onClick={(e) => { e.stopPropagation(); slidePrev(); }}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent transition-colors z-10"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent transition-colors z-10"
           aria-label="Previous"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); slideNext(); }}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent transition-colors z-10"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/70 backdrop-blur-sm flex items-center justify-center text-white hover:bg-accent transition-colors z-10"
           aria-label="Next"
         >
           <ChevronRight className="h-6 w-6" />
@@ -154,8 +148,8 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* Thumbnail Preview */}
-        <div className="flex gap-2 mt-6 justify-center flex-wrap">
+        {/* Thumbnail Preview - hidden on mobile */}
+        <div className="hidden sm:flex gap-2 mt-6 justify-center flex-wrap">
           {galleryImages.map((image, index) => (
             <button
               key={image.id}
@@ -166,7 +160,7 @@ export function Gallery() {
                   : "border-transparent opacity-50 hover:opacity-100"
               }`}
             >
-              <span className="text-xl">📸</span>
+              <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
             </button>
           ))}
         </div>
@@ -197,13 +191,14 @@ export function Gallery() {
               className="max-w-5xl w-full"
             >
               <div className="aspect-video bg-muted rounded-xl flex items-center justify-center">
-                <div className="text-center">
-                  <span className="text-9xl">📸</span>
-                  <p className="text-2xl font-medium mt-4">{selectedImage.caption}</p>
-                  <p className="text-muted-foreground mt-2">
-                    Add your image to: public/gallery/{selectedImage.id === "1" ? "moment1.jpg" : `moment${selectedImage.id}.jpg`}
-                  </p>
-                </div>
+                <img 
+                src={selectedImage.src} 
+                alt={selectedImage.alt}
+                className="w-full h-full object-contain"
+              />
+              <p className="absolute bottom-4 left-0 right-0 text-center text-xl font-medium text-white">
+                {selectedImage.caption}
+              </p>
               </div>
             </motion.div>
           </motion.div>

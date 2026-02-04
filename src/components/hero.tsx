@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, Play } from "lucide-react";
 import { Particles } from "./particles";
 import { SocialLinks } from "./social-links";
@@ -64,7 +64,7 @@ export function Hero({ onEnter }: HeroProps) {
           variants={titleVariants}
           initial="hidden"
           animate="visible"
-          className="text-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl mb-8 glitch"
+          className="text-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl mb-12 glitch whitespace-nowrap"
           data-text={title}
         >
           {title.split("").map((char, i) => (
@@ -83,61 +83,67 @@ export function Hero({ onEnter }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5 }}
-          className="text-muted-foreground text-lg sm:text-xl tracking-[0.5em] uppercase mb-16"
+          className="text-muted-foreground text-lg sm:text-xl tracking-[0.5em] uppercase my-8"
         >
-          Underground Rap
+          Just Making Music
         </motion.p>
 
-        {/* Enter button - Premium design */}
+        {/* Enter button - Pulse Wave design */}
         <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 2, type: "spring" }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2, type: "spring", stiffness: 100 }}
           onClick={onEnter}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
-          className="group relative px-10 py-5 overflow-hidden"
+          className="group relative"
         >
-          {/* Glow effect */}
-          <motion.div
-            className="absolute inset-0 bg-accent/20 blur-xl rounded-full"
-            animate={{
-              scale: isHovering ? 1.5 : 1,
-              opacity: isHovering ? 0.8 : 0.4,
-            }}
-            transition={{ duration: 0.3 }}
-          />
-          
-          {/* Border gradient */}
-          <div className="absolute inset-0 rounded-full p-[2px] bg-gradient-to-r from-accent via-red-400 to-accent">
-            <div className="w-full h-full rounded-full bg-background" />
-          </div>
-          
-          {/* Button content */}
-          <div className="relative z-10 flex items-center gap-3">
+          {/* Sound wave rings */}
+          {[1, 2, 3].map((ring) => (
             <motion.div
-              animate={{ scale: isHovering ? 1.2 : 1 }}
-              transition={{ duration: 0.2 }}
-              className="w-10 h-10 rounded-full bg-accent flex items-center justify-center"
-            >
-              <Play className="h-5 w-5 text-white ml-0.5" />
-            </motion.div>
-            <span className="text-lg font-bold tracking-wider uppercase text-foreground">
-              Nghe Nhạc
-            </span>
-          </div>
+              key={ring}
+              className="absolute inset-0 rounded-full border-2 border-accent/40"
+              initial={{ scale: 1, opacity: 0 }}
+              animate={isHovering ? {
+                scale: [1, 1.5 + ring * 0.3],
+                opacity: [0.6, 0],
+              } : { scale: 1, opacity: 0 }}
+              transition={{
+                duration: 1.2,
+                delay: ring * 0.2,
+                repeat: isHovering ? Infinity : 0,
+                ease: "easeOut",
+              }}
+            />
+          ))}
 
-          {/* Hover fill effect */}
-          <AnimatePresence>
-            {isHovering && (
+          {/* Main button */}
+          <motion.div
+            className="relative px-6 py-4 sm:px-10 sm:py-5 rounded-full border-2 border-accent/60 bg-background/80 backdrop-blur-sm"
+            whileHover={{ scale: 1.05, borderColor: "rgba(255, 45, 45, 1)" }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+          >
+            {/* Inner glow */}
+            <motion.div
+              className="absolute inset-0 rounded-full bg-accent/10"
+              animate={{ opacity: isHovering ? 0.3 : 0.1 }}
+            />
+            
+            {/* Button content */}
+            <div className="relative z-10 flex items-center gap-3 sm:gap-4">
               <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0, opacity: 0 }}
-                className="absolute inset-0 rounded-full bg-accent/10"
-              />
-            )}
-          </AnimatePresence>
+                animate={{ scale: isHovering ? [1, 1.2, 1.1] : 1 }}
+                transition={{ duration: 0.5, repeat: isHovering ? Infinity : 0 }}
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-accent flex items-center justify-center"
+              >
+                <Play className="h-4 w-4 sm:h-5 sm:w-5 text-white ml-0.5" fill="white" />
+              </motion.div>
+              <span className="text-base sm:text-lg font-bold tracking-wider uppercase text-foreground">
+                Listen Now
+              </span>
+            </div>
+          </motion.div>
         </motion.button>
 
         {/* Social links */}

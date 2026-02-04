@@ -72,7 +72,7 @@ export default function Home() {
       {/* Main Content - Always visible */}
       <div ref={musicSectionRef} className="flex-1 w-full">
         {/* Demos Section */}
-        <section className="py-32 w-full flex justify-center" id="music">
+        <section className="py-16 sm:py-24 md:py-32 w-full flex justify-center" id="music">
           <div className="w-full max-w-7xl px-4">
             {/* Section Title */}
             <div className="section-title mb-12 text-center">
@@ -88,7 +88,7 @@ export default function Home() {
         </section>
 
         {/* Gallery Section */}
-        <section className="py-32 w-full flex justify-center bg-muted/30" id="gallery">
+        <section className="py-16 sm:py-24 md:py-32 w-full flex justify-center" id="gallery">
           <div className="w-full max-w-7xl px-4">
             {/* Section Title */}
             <div className="section-title mb-12 text-center">

@@ -7,23 +7,23 @@ const socials = [
   {
     name: "YouTube",
     icon: Youtube,
-    href: "https://youtube.com/@noobhewbie", // Replace with actual link
+    href: "https://www.youtube.com/@NoodHewbie",
   },
   {
     name: "Instagram",
     icon: Instagram,
-    href: "https://instagram.com/noobhewbie", // Replace with actual link
+    href: "https://www.instagram.com/noodhewbie/",
   },
   {
     name: "Facebook",
     icon: Facebook,
-    href: "https://facebook.com/profile.php?id=61573442836896",
+    href: "https://www.facebook.com/profile.php?id=61573442836896",
   },
 ];
 
 export function SocialLinks() {
   return (
-    <div className="flex items-center gap-6">
+    <div className="flex items-center justify-center gap-6">
       {socials.map((social, index) => (
         <motion.a
           key={social.name}
