@@ -20,7 +20,9 @@ export const metadata: Metadata = {
   keywords: ["noodhewbie", "rap", "hip hop", "music", "vietnam", "beats", "demos"],
   authors: [{ name: "NOODHEWBIE" }],
   creator: "NOODHEWBIE",
-  metadataBase: new URL("https://noodhewbie.com"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://noodhewbie.com"
+  ),
   openGraph: {
     title: "NOODHEWBIE | Just Making Music",
     description: "Just making music. Listen to demos and connect.",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -90,10 +91,13 @@ export function Gallery() {
             className="aspect-[16/9] relative bg-black rounded-xl overflow-hidden group"
           >
             {/* Actual image */}
-            <img 
+            <Image
               src={currentImage.src}
               alt={currentImage.alt}
-              className="absolute inset-0 w-full h-full object-contain"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-contain"
+              priority={currentIndex === 0}
             />
 
             {/* Grid pattern overlay */}
@@ -154,13 +158,19 @@ export function Gallery() {
             <button
               key={image.id}
               onClick={() => goToSlide(index)}
-              className={`w-16 h-12 rounded-lg overflow-hidden border-2 transition-all flex items-center justify-center bg-muted ${
+              className={`relative w-16 h-12 rounded-lg overflow-hidden border-2 transition-all flex items-center justify-center bg-muted ${
                 index === currentIndex 
                   ? "border-accent" 
                   : "border-transparent opacity-50 hover:opacity-100"
               }`}
             >
-              <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
             </button>
           ))}
         </div>
@@ -190,15 +200,17 @@ export function Gallery() {
               onClick={(e) => e.stopPropagation()}
               className="max-w-5xl w-full"
             >
-              <div className="aspect-video bg-muted rounded-xl flex items-center justify-center">
-                <img 
-                src={selectedImage.src} 
-                alt={selectedImage.alt}
-                className="w-full h-full object-contain"
-              />
-              <p className="absolute bottom-4 left-0 right-0 text-center text-xl font-medium text-white">
-                {selectedImage.caption}
-              </p>
+              <div className="relative aspect-video bg-muted rounded-xl overflow-hidden flex items-center justify-center">
+                <Image
+                  src={selectedImage.src}
+                  alt={selectedImage.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-contain"
+                />
+                <p className="absolute bottom-4 left-0 right-0 text-center text-xl font-medium text-white">
+                  {selectedImage.caption}
+                </p>
               </div>
             </motion.div>
           </motion.div>
